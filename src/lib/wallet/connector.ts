@@ -61,7 +61,7 @@ export class LaceWalletConnector {
                 );
               })
         ),
-        tap((connectorAPI) => {
+        tap(() => {
           console.log('Compatible wallet connector API found. Connecting.');
         }),
         take(1),

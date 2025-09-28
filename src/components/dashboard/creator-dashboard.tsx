@@ -16,7 +16,6 @@ import {
   Eye,
   Calendar,
   Users,
-  ArrowRight,
   Database,
   Zap,
   Shield,
@@ -36,17 +35,19 @@ export const CreatorDashboard: React.FC<CreatorDashboardProps> = ({ onBack }) =>
   const [activeTab, setActiveTab] = useState('create');
   const [isCreating, setIsCreating] = useState(false);
 
-  const { walletInfo, connect, disconnect } = useWallet();
+  const { walletInfo } = useWallet();
   const { 
     proposals, 
-    addProposal, 
-    getStats
+    addProposal
   } = useProposalStore();
-
-  const stats = getStats();
   const userProposals = proposals.filter(p => p.creator === walletInfo?.coinPublicKey);
 
-  const handleCreateProposal = async (data: any) => {
+  const handleCreateProposal = async (data: {
+    title: string;
+    description: string;
+    category?: string;
+    duration?: number;
+  }) => {
     if (!walletInfo) {
       toast.error('Please connect your wallet to create a proposal');
       return;
@@ -62,7 +63,7 @@ export const CreatorDashboard: React.FC<CreatorDashboardProps> = ({ onBack }) =>
       const txId = `tx_proposal_${Date.now()}_${Math.random().toString(36).substring(7)}`;
       
       // Add proposal to store
-      const proposalId = addProposal({
+      addProposal({
         title: data.title,
         description: data.description,
         creator: walletInfo.coinPublicKey,

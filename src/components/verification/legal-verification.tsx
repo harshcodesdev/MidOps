@@ -4,31 +4,32 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { 
   Shield, 
   FileText, 
   CheckCircle, 
-  AlertCircle,
   Loader2,
   Eye,
   EyeOff,
   Lock,
-  Zap,
   Upload,
   Camera,
   User,
-  Globe,
   Clock
 } from 'lucide-react';
 
 interface LegalVerificationProps {
   isOpen: boolean;
   onClose: () => void;
-  onComplete: (verificationData: any) => void;
+  onComplete: (verificationData: {
+    documentType: string;
+    documentNumber: string;
+    country: string;
+    age: string;
+    citizenship: string;
+    hasUploaded: boolean;
+  }) => void;
   mode: 'vote' | 'create';
 }
 
@@ -75,7 +76,7 @@ export const LegalVerification: React.FC<LegalVerificationProps> = ({
 
   const documentTypes = [
     { value: 'passport', label: 'Passport', icon: FileText },
-    { value: 'drivers_license', label: 'Driver\'s License', icon: FileText },
+    { value: 'drivers_license', label: 'Driver&apos;s License', icon: FileText },
     { value: 'national_id', label: 'National ID', icon: FileText },
     { value: 'other', label: 'Other Government ID', icon: FileText },
   ];
@@ -231,7 +232,7 @@ export const LegalVerification: React.FC<LegalVerificationProps> = ({
               </div>
               <h3 className="text-xl font-semibold text-slate-900 mb-2">Generating Zero-Knowledge Proof</h3>
               <p className="text-slate-600">
-                We're creating a privacy-preserving proof of your legitimacy without storing your personal data.
+                We&apos;re creating a privacy-preserving proof of your legitimacy without storing your personal data.
               </p>
             </div>
 

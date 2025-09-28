@@ -51,7 +51,7 @@ export const sampleProposals: Omit<Proposal, 'id' | 'createdAt' | 'votesFor' | '
   },
 ];
 
-export const initializeSampleData = (addProposal: (proposal: any) => string) => {
+export const initializeSampleData = (addProposal: (proposal: Omit<Proposal, 'id' | 'createdAt' | 'votesFor' | 'votesAgainst' | 'totalVotes' | 'userVotes'>) => string) => {
   // Only add sample data if no proposals exist
   const existingProposals = localStorage.getItem('midops-proposals');
   if (!existingProposals || JSON.parse(existingProposals).state?.proposals?.length === 0) {

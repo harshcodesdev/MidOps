@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Users, CheckCircle, XCircle, Clock, Eye, Vote } from 'lucide-react';
+import { Calendar, Users, CheckCircle, XCircle, Clock, Eye } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -24,14 +24,12 @@ interface ProposalCardProps {
 export const ProposalCard: React.FC<ProposalCardProps> = ({
   proposal,
   onVote,
-  onViewDetails,
   isVoting = false,
 }) => {
   const [showVotingModal, setShowVotingModal] = useState(false);
   const walletInfo = useSimpleWalletInfo();
   const { hasUserVoted, getUserVote } = useProposalStore();
   
-  const isConnected = !!walletInfo;
   const userHasVoted = walletInfo ? hasUserVoted(proposal.id, walletInfo.coinPublicKey) : false;
   const userVote = walletInfo ? getUserVote(proposal.id, walletInfo.coinPublicKey) : null;
   const getStatusColor = (status: Proposal['status']) => {
@@ -42,8 +40,6 @@ export const ProposalCard: React.FC<ProposalCardProps> = ({
         return 'bg-emerald-100 text-emerald-800 border-emerald-200';
       case 'rejected':
         return 'bg-red-100 text-red-800 border-red-200';
-      case 'pending':
-        return 'bg-amber-100 text-amber-800 border-amber-200';
       default:
         return 'bg-slate-100 text-slate-800 border-slate-200';
     }
@@ -57,8 +53,6 @@ export const ProposalCard: React.FC<ProposalCardProps> = ({
         return <CheckCircle className="h-3 w-3" />;
       case 'rejected':
         return <XCircle className="h-3 w-3" />;
-      case 'pending':
-        return <Clock className="h-3 w-3" />;
       default:
         return null;
     }

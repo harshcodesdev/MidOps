@@ -67,7 +67,7 @@ export const WalletProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         throw new Error('Lace wallet extension not found. Please install the Lace wallet extension.');
       }
 
-      const { wallet, uris } = await connector.connect();
+      const { wallet } = await connector.connect();
       const walletData = await connector.getWalletState(wallet);
       
       // Store wallet data

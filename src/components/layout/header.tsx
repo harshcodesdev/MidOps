@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Moon, Shield, Vote } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { WalletStatus } from '@/components/wallet/wallet-status';
 
 export const Header: React.FC = () => {

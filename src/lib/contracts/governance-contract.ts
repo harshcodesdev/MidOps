@@ -1,4 +1,4 @@
-import { type AppProviders, type BalancedTransaction, type UnbalancedTransaction, type TransactionId } from '../wallet/providers';
+import { type AppProviders, type UnbalancedTransaction, type TransactionId } from '../wallet/providers';
 
 // Governance contract interface
 export interface GovernanceProposal {
@@ -124,7 +124,7 @@ export class GovernanceContract {
       `;
 
       const result = await this.providers.publicDataProvider.query(query);
-      return result.data.proposals || [];
+      return (result.data.proposals as GovernanceProposal[]) || [];
     } catch (error) {
       console.error('Failed to fetch proposals:', error);
       return [];
@@ -158,7 +158,7 @@ export class GovernanceContract {
         id: proposalId,
       });
 
-      return result.data.proposal || null;
+      return (result.data.proposal as GovernanceProposal) || null;
     } catch (error) {
       console.error('Failed to fetch proposal:', error);
       return null;
@@ -191,7 +191,7 @@ export class GovernanceContract {
       const privateVotes = await this.providers.privateStateProvider.getAll(
         `user_votes_${userAddress}`
       );
-      return privateVotes || [];
+      return (privateVotes as VoteRecord[]) || [];
     } catch (error) {
       console.error('Failed to fetch user votes:', error);
       return [];

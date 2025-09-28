@@ -60,7 +60,7 @@ export const useGovernanceStore = create<GovernanceStore>()(
         const txId = await transactionManager.createProposal(params);
         
         // Update pending transactions
-        set((state) => ({
+        set(() => ({
           pendingTransactions: transactionManager.getPendingTransactions(),
         }));
 
@@ -82,7 +82,7 @@ export const useGovernanceStore = create<GovernanceStore>()(
         const txId = await transactionManager.castVote(params);
         
         // Update pending transactions
-        set((state) => ({
+        set(() => ({
           pendingTransactions: transactionManager.getPendingTransactions(),
         }));
 
@@ -104,7 +104,7 @@ export const useGovernanceStore = create<GovernanceStore>()(
         const txId = await transactionManager.executeProposal(proposalId);
         
         // Update pending transactions
-        set((state) => ({
+        set(() => ({
           pendingTransactions: transactionManager.getPendingTransactions(),
         }));
 

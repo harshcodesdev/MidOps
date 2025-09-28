@@ -5,15 +5,25 @@ import { type WalletInfo } from './connector';
 // Simplified types for demo purposes
 export type PrivateStateId = string;
 export type TransactionId = string;
-export type CoinInfo = any;
-export type UnbalancedTransaction = any;
-export type BalancedTransaction = any;
+export type CoinInfo = Record<string, unknown>;
+export type UnbalancedTransaction = Record<string, unknown>;
+export type BalancedTransaction = Record<string, unknown>;
 
 export interface AppProviders {
-  privateStateProvider: any;
-  zkConfigProvider: any;
-  publicDataProvider: any;
-  proofProvider: any;
+  privateStateProvider: {
+    get: (key: string) => Promise<string | null>;
+    set: (key: string, value: unknown) => Promise<void>;
+    getAll: (prefix: string) => Promise<unknown[]>;
+  };
+  zkConfigProvider: {
+    getConfig: () => Promise<{ circuits: unknown[]; parameters: Record<string, unknown> }>;
+  };
+  publicDataProvider: {
+    query: (query: string, variables?: unknown) => Promise<{ data: { proposals: unknown[]; proposal: unknown | null } }>;
+  };
+  proofProvider: {
+    generateProof: (circuit: string, input: unknown) => Promise<string>;
+  };
   walletProvider: {
     coinPublicKey: string;
     encryptionPublicKey: string;
@@ -39,7 +49,7 @@ export class ProviderFactory {
           console.log('Getting private state for key:', key);
           return localStorage.getItem(`private_state_${key}`);
         },
-        set: async (key: string, value: any) => {
+        set: async (key: string, value: unknown) => {
           console.log('Setting private state for key:', key);
           localStorage.setItem(`private_state_${key}`, JSON.stringify(value));
         },
@@ -56,7 +66,7 @@ export class ProviderFactory {
         },
       },
       publicDataProvider: {
-        query: async (query: string, variables?: any) => {
+        query: async (query: string, variables?: unknown) => {
           console.log('Querying public data:', query, variables);
           // Simulate GraphQL query response
           return {
@@ -68,7 +78,7 @@ export class ProviderFactory {
         },
       },
       proofProvider: {
-        generateProof: async (circuit: string, input: any) => {
+        generateProof: async (circuit: string, input: unknown) => {
           console.log('Generating proof for circuit:', circuit, input);
           // Simulate proof generation
           return `proof_${Date.now()}_${Math.random().toString(36).substring(7)}`;

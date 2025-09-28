@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -57,7 +57,7 @@ export const VotingDialog: React.FC<VotingDialogProps> = ({
         setSigningStep('confirm');
         setSelectedVote(null);
       }, 2000);
-    } catch (error) {
+    } catch {
       setSigningStep('confirm');
     }
   };

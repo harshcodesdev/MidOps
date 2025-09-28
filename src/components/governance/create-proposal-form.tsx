@@ -79,7 +79,7 @@ export const CreateProposalForm: React.FC<CreateProposalFormProps> = ({
         duration: 7,
       });
       toast.success('Proposal created successfully!');
-    } catch (error) {
+    } catch {
       toast.error('Failed to create proposal');
     }
   };

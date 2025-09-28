@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Shield, Vote, Eye, Zap, ArrowRight, Database, Lock, Users } from 'lucide-react';
+import { Shield, Vote, Zap, ArrowRight, Database, Lock, Users } from 'lucide-react';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { useRouter } from 'next/navigation';

@@ -3,8 +3,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { 
   Shield, 
@@ -13,13 +12,9 @@ import {
   Lock, 
   Zap, 
   ArrowRight, 
-  CheckCircle,
   Globe,
-  Eye,
-  FileText,
   Wallet,
-  Database,
-  Smartphone
+  Database
 } from 'lucide-react';
 import { useWallet } from '@/lib/wallet/wallet-context';
 import { useRouter } from 'next/navigation';
@@ -58,7 +53,7 @@ export const OnboardingPage: React.FC = () => {
       title: 'Ready to Start',
       description: 'Connect your wallet to begin',
       icon: Wallet,
-      content: 'To participate in governance, you\'ll need to connect your Lace wallet. This allows you to sign transactions and interact with smart contracts while maintaining your privacy through our advanced cryptographic systems.',
+      content: 'To participate in governance, you&apos;ll need to connect your Lace wallet. This allows you to sign transactions and interact with smart contracts while maintaining your privacy through our advanced cryptographic systems.',
     },
   ];
 
@@ -297,7 +292,7 @@ export const OnboardingPage: React.FC = () => {
                 </h3>
               </div>
               <p className="text-slate-600 max-w-2xl mx-auto">
-                MIDOPS is powered by Cardano's Midnight Network, providing 
+                MIDOPS is powered by Cardano&apos;s Midnight Network, providing 
                 enterprise-grade privacy and security for decentralized governance. 
                 Your votes are protected by cutting-edge zero-knowledge cryptography.
               </p>

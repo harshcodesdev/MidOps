@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 
 function DashboardContent() {
   const [currentPage, setCurrentPage] = useState<'role-selection' | 'voter-dashboard' | 'creator-dashboard'>('role-selection');
-  const [selectedRole, setSelectedRole] = useState<'voter' | 'creator' | null>(null);
+  const [, setSelectedRole] = useState<'voter' | 'creator' | null>(null);
   const { isConnected } = useWallet();
   const router = useRouter();
 

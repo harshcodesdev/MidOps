@@ -117,7 +117,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ stats, isConnected
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {userStats.map((stat, index) => (
+                {userStats.map((stat) => (
                   <div key={stat.title} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
                     <div className="flex items-center gap-3">
                       <stat.icon className={`h-4 w-4 ${stat.color}`} />

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
-import { WalletManager, type WalletState, type WalletInfo } from '../wallet';
+import { WalletManager, type WalletState } from '../wallet';
 
 interface WalletStore extends WalletState {
   walletManager: WalletManager;
@@ -11,7 +11,7 @@ interface WalletStore extends WalletState {
 }
 
 export const useWalletStore = create<WalletStore>()(
-  subscribeWithSelector((set, get) => {
+  subscribeWithSelector((set) => {
     const walletManager = new WalletManager();
 
     // Subscribe to wallet state changes

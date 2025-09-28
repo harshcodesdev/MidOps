@@ -10,7 +10,6 @@ import {
   Plus, 
   ArrowRight, 
   Users, 
-  FileText,
   Shield,
   Database,
   Zap,

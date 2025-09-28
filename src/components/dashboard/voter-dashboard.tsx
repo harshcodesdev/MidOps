@@ -15,12 +15,11 @@ import {
   XCircle,
   Eye,
   Calendar,
-  Users,
-  ArrowRight
+  Users
 } from 'lucide-react';
 import { ProposalCard } from '@/components/governance/proposal-card';
 import { VotingDialog } from '@/components/governance/voting-dialog';
-import { useProposalStore } from '@/lib/data/proposal-store';
+import { useProposalStore, type Proposal } from '@/lib/data/proposal-store';
 import { useWallet } from '@/lib/wallet/wallet-context';
 import { toast } from 'sonner';
 
@@ -32,20 +31,15 @@ export const VoterDashboard: React.FC<VoterDashboardProps> = ({ onBack }) => {
   const [activeTab, setActiveTab] = useState('active');
   const [isVoting, setIsVoting] = useState(false);
   const [showVotingDialog, setShowVotingDialog] = useState(false);
-  const [selectedProposal, setSelectedProposal] = useState<any>(null);
+  const [selectedProposal, setSelectedProposal] = useState<Proposal | null>(null);
 
-  const { walletInfo, connect, disconnect } = useWallet();
+  const { walletInfo } = useWallet();
   const { 
     proposals, 
     addVote, 
-    getStats, 
     getActiveProposals,
-    getUserVotes,
-    hasUserVoted,
-    getUserVote
+    getUserVotes
   } = useProposalStore();
-
-  const stats = getStats();
   const activeProposals = getActiveProposals();
   const userVotes = walletInfo ? getUserVotes(walletInfo.coinPublicKey) : [];
 
@@ -81,10 +75,6 @@ export const VoterDashboard: React.FC<VoterDashboardProps> = ({ onBack }) => {
     toast.info(`Viewing details for proposal ${proposalId}`);
   };
 
-  const handleVoteClick = (proposal: any) => {
-    setSelectedProposal(proposal);
-    setShowVotingDialog(true);
-  };
 
   const getVoteStats = () => {
     const totalVotes = userVotes.length;
@@ -399,7 +389,7 @@ export const VoterDashboard: React.FC<VoterDashboardProps> = ({ onBack }) => {
             setShowVotingDialog(false);
             setSelectedProposal(null);
           }}
-          onVote={handleVote}
+          onVote={(vote) => selectedProposal ? handleVote(selectedProposal.id, vote) : Promise.resolve()}
           isVoting={isVoting}
         />
       )}

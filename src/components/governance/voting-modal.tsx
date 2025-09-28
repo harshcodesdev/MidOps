@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -65,9 +65,6 @@ export const VotingModal: React.FC<VotingModalProps> = ({
       await new Promise(resolve => setTimeout(resolve, 1500)); // ZK proof generation
       await new Promise(resolve => setTimeout(resolve, 1000)); // Network submission
 
-      // Generate a mock transaction ID
-      const mockTxId = `tx_vote_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-      
       // Call the actual vote function
       await onVote(proposal.id, vote);
       
@@ -95,8 +92,6 @@ export const VotingModal: React.FC<VotingModalProps> = ({
         return 'bg-emerald-100 text-emerald-800 border-emerald-200';
       case 'rejected':
         return 'bg-red-100 text-red-800 border-red-200';
-      case 'pending':
-        return 'bg-amber-100 text-amber-800 border-amber-200';
       default:
         return 'bg-slate-100 text-slate-800 border-slate-200';
     }
@@ -110,8 +105,6 @@ export const VotingModal: React.FC<VotingModalProps> = ({
         return <CheckCircle className="h-3 w-3" />;
       case 'rejected':
         return <XCircle className="h-3 w-3" />;
-      case 'pending':
-        return <Clock className="h-3 w-3" />;
       default:
         return null;
     }

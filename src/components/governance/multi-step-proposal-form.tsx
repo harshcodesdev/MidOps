@@ -13,15 +13,12 @@ import { Progress } from '@/components/ui/progress';
 import { 
   ArrowRight, 
   ArrowLeft, 
-  CheckCircle, 
   FileText, 
-  Calendar, 
   Settings,
   Database,
   Shield,
   Zap,
-  Users,
-  Clock
+  Users
 } from 'lucide-react';
 import { TransactionSigningDialog } from './transaction-signing-dialog';
 
@@ -106,7 +103,7 @@ export const MultiStepProposalForm: React.FC<MultiStepProposalFormProps> = ({
     setShowSigningDialog(true);
   };
 
-  const handleSigningSuccess = async (txId: string) => {
+  const handleSigningSuccess = async () => {
     try {
       await onSubmit(formData);
       setShowSigningDialog(false);

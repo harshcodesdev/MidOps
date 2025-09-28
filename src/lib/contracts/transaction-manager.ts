@@ -9,7 +9,7 @@ export interface TransactionStatus {
   confirmations: number;
   timestamp: Date;
   type: 'proposal' | 'vote' | 'execution';
-  details?: any;
+  details?: Record<string, unknown>;
 }
 
 export class TransactionManager {
@@ -36,7 +36,7 @@ export class TransactionManager {
       const txId = await this.governanceContract.createProposal(params);
 
       // Track the transaction
-      this.trackTransaction(txId, 'proposal', params);
+      this.trackTransaction(txId, 'proposal', params as unknown as Record<string, unknown>);
 
       return txId;
     } catch (error) {
@@ -72,7 +72,7 @@ export class TransactionManager {
       const txId = await this.governanceContract.castVote(params);
 
       // Track the transaction
-      this.trackTransaction(txId, 'vote', params);
+      this.trackTransaction(txId, 'vote', params as unknown as Record<string, unknown>);
 
       return txId;
     } catch (error) {
@@ -217,7 +217,7 @@ export class TransactionManager {
   private trackTransaction(
     txId: TransactionId,
     type: TransactionStatus['type'],
-    details: any
+    details: Record<string, unknown>
   ): void {
     const transaction: TransactionStatus = {
       id: txId,
