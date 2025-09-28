@@ -3,33 +3,32 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Moon, Shield, Vote } from 'lucide-react';
-import { WalletConnectionButton } from '@/components/wallet/wallet-connection-button';
+import { WalletStatus } from '@/components/wallet/wallet-status';
 
 export const Header: React.FC = () => {
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="border-b border-slate-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50"
-    >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              <div className="relative">
-                <Moon className="h-8 w-8 text-slate-900" />
-                <Shield className="h-4 w-4 text-slate-600 absolute -bottom-1 -right-1" />
+        <motion.header
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="border-b border-green-200 bg-white/95 backdrop-blur-sm sticky top-0 z-50 shadow-sm"
+        >
+          <div className="container mx-auto px-4 py-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <Shield className="h-7 w-7 text-white" />
+                  </div>
+                  <div>
+                    <h1 className="text-xl font-bold text-slate-900">
+                      MIDOPS
+                    </h1>
+                    <p className="text-xs text-slate-600">
+                      Privacy-First Voting Platform
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div>
-                <h1 className="text-xl font-bold text-slate-900">
-                  Midnight Governance
-                </h1>
-                <p className="text-xs text-slate-600">
-                  Privacy-First Voting Platform
-                </p>
-              </div>
-            </div>
-          </div>
 
           <nav className="hidden md:flex items-center gap-6">
             <a
@@ -52,7 +51,7 @@ export const Header: React.FC = () => {
             </a>
           </nav>
 
-          <WalletConnectionButton />
+              <WalletStatus />
         </div>
       </div>
     </motion.header>

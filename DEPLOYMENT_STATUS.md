@@ -1,4 +1,4 @@
-# 🎉 Midnight Governance dApp - Deployment Status
+# 🎉 MIDOPS dApp - Deployment Status
 
 ## ✅ **SUCCESSFULLY DEPLOYED & RUNNING**
 

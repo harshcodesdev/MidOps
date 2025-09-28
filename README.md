@@ -1,4 +1,4 @@
-# Midnight Governance - Privacy-First Voting Platform
+# MIDOPS - Privacy-First Voting Platform
 
 A decentralized governance platform built on Midnight Network, enabling secure and anonymous voting with zero-knowledge proofs. This application demonstrates the power of privacy-preserving blockchain technology for democratic decision-making.
 

@@ -6,18 +6,20 @@ import { Github, ExternalLink, Shield } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <motion.footer
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.5 }}
-      className="border-t border-slate-200 bg-slate-50"
-    >
+        <motion.footer
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="border-t border-green-200 bg-gradient-to-r from-green-50 to-white"
+        >
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <Shield className="h-5 w-5 text-slate-700" />
-              <span className="font-semibold text-slate-900">Midnight Governance</span>
+              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
+                <Shield className="h-5 w-5 text-white" />
+              </div>
+              <span className="font-semibold text-slate-900">MIDOPS</span>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
               A privacy-first governance platform built on Midnight Network, 
@@ -78,7 +80,7 @@ export const Footer: React.FC = () => {
         <div className="border-t border-slate-200 mt-8 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-xs text-slate-500">
-              © 2024 Midnight Governance. Built for privacy and transparency.
+              © 2024 MIDOPS. Built for privacy and transparency.
             </p>
             <div className="flex items-center gap-4">
               <span className="text-xs text-slate-500">Powered by</span>

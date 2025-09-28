@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { WalletProvider } from '@/lib/wallet/wallet-context';
 
 interface ClientWalletProviderProps {
   children: React.ReactNode;
@@ -24,5 +25,9 @@ export const ClientWalletProvider: React.FC<ClientWalletProviderProps> = ({ chil
     );
   }
 
-  return <>{children}</>;
+  return (
+    <WalletProvider>
+      {children}
+    </WalletProvider>
+  );
 };

@@ -1,44 +1,39 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Users, CheckCircle, XCircle, Clock, Eye } from 'lucide-react';
+import { Calendar, Users, CheckCircle, XCircle, Clock, Eye, Vote } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { formatDistanceToNow } from 'date-fns';
-
-export interface Proposal {
-  id: string;
-  title: string;
-  description: string;
-  creator: string;
-  status: 'active' | 'passed' | 'rejected' | 'pending';
-  votesFor: number;
-  votesAgainst: number;
-  totalVotes: number;
-  endDate: Date;
-  createdAt: Date;
-  category: string;
-}
+import { VotingModal } from './voting-modal';
+import { useSimpleWalletInfo } from '@/lib/store/simple-wallet-store';
+import { useProposalStore } from '@/lib/data/proposal-store';
+import { type Proposal } from '@/lib/data/proposal-store';
 
 interface ProposalCardProps {
   proposal: Proposal;
-  onVote?: (proposalId: string, vote: 'for' | 'against') => void;
+  onVote?: (proposalId: string, vote: 'for' | 'against') => Promise<void>;
   onViewDetails?: (proposalId: string) => void;
-  userHasVoted?: boolean;
-  isConnected?: boolean;
+  isVoting?: boolean;
 }
 
 export const ProposalCard: React.FC<ProposalCardProps> = ({
   proposal,
   onVote,
   onViewDetails,
-  userHasVoted = false,
-  isConnected = false,
+  isVoting = false,
 }) => {
+  const [showVotingModal, setShowVotingModal] = useState(false);
+  const walletInfo = useSimpleWalletInfo();
+  const { hasUserVoted, getUserVote } = useProposalStore();
+  
+  const isConnected = !!walletInfo;
+  const userHasVoted = walletInfo ? hasUserVoted(proposal.id, walletInfo.coinPublicKey) : false;
+  const userVote = walletInfo ? getUserVote(proposal.id, walletInfo.coinPublicKey) : null;
   const getStatusColor = (status: Proposal['status']) => {
     switch (status) {
       case 'active':
@@ -74,16 +69,23 @@ export const ProposalCard: React.FC<ProposalCardProps> = ({
     : 0;
 
   const isActive = proposal.status === 'active';
-  const timeRemaining = formatDistanceToNow(proposal.endDate, { addSuffix: true });
+  const timeRemaining = formatDistanceToNow(new Date(proposal.endDate), { addSuffix: true });
+
+  const handleVote = async (proposalId: string, vote: 'for' | 'against') => {
+    if (onVote) {
+      await onVote(proposalId, vote);
+    }
+  };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.2 }}
-    >
-      <Card className="border-slate-200 hover:border-slate-300 transition-colors">
+    <>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -2 }}
+        transition={{ duration: 0.2 }}
+      >
+            <Card className="border-green-200 hover:border-green-300 transition-all duration-300 shadow-lg hover:shadow-xl bg-gradient-to-br from-white to-green-50">
         <CardHeader className="pb-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1">
@@ -148,38 +150,28 @@ export const ProposalCard: React.FC<ProposalCardProps> = ({
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => onViewDetails?.(proposal.id)}
+                onClick={() => setShowVotingModal(true)}
                 className="h-8"
               >
                 <Eye className="h-3 w-3 mr-1" />
                 Details
               </Button>
               
-              {isActive && isConnected && !userHasVoted && (
-                <div className="flex items-center gap-1">
-                  <Button
-                    size="sm"
-                    onClick={() => onVote?.(proposal.id, 'for')}
-                    className="h-8 bg-emerald-600 hover:bg-emerald-700 text-white"
-                  >
+              {userHasVoted && userVote && (
+                <Badge 
+                  variant="outline" 
+                  className={`text-xs ${
+                    userVote === 'for' 
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
+                      : 'bg-red-50 text-red-700 border-red-200'
+                  }`}
+                >
+                  {userVote === 'for' ? (
                     <CheckCircle className="h-3 w-3 mr-1" />
-                    For
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => onVote?.(proposal.id, 'against')}
-                    className="h-8 text-red-600 border-red-200 hover:bg-red-50"
-                  >
+                  ) : (
                     <XCircle className="h-3 w-3 mr-1" />
-                    Against
-                  </Button>
-                </div>
-              )}
-              
-              {userHasVoted && (
-                <Badge variant="outline" className="text-xs bg-slate-50">
-                  Voted
+                  )}
+                  Voted {userVote}
                 </Badge>
               )}
             </div>
@@ -187,5 +179,14 @@ export const ProposalCard: React.FC<ProposalCardProps> = ({
         </CardContent>
       </Card>
     </motion.div>
+
+    <VotingModal
+      proposal={proposal}
+      isOpen={showVotingModal}
+      onClose={() => setShowVotingModal(false)}
+      onVote={handleVote}
+      isVoting={isVoting}
+    />
+    </>
   );
 };

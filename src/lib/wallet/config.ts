@@ -12,7 +12,7 @@ export const TESTNET_CONFIG: NetworkConfig = {
   indexerWS: 'wss://indexer.testnet-02.midnight.network/api/v1/graphql/ws',
   node: 'https://rpc.testnet-02.midnight.network',
   proofServer: 'https://lace-dev.proof-pub.stg.midnight.tools',
-  privateStateStoreName: 'midnight-governance-private-state',
+  privateStateStoreName: 'midops-private-state',
   zkConfigPath: typeof window !== 'undefined' ? window.location.origin : '',
 };
 
