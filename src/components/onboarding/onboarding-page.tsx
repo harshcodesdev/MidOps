@@ -53,7 +53,7 @@ export const OnboardingPage: React.FC = () => {
       title: 'Ready to Start',
       description: 'Connect your wallet to begin',
       icon: Wallet,
-      content: 'To participate in governance, you&apos;ll need to connect your Lace wallet. This allows you to sign transactions and interact with smart contracts while maintaining your privacy through our advanced cryptographic systems.',
+      content: 'To participate in governance, you will need to connect your Lace wallet. This allows you to sign transactions and interact with smart contracts while maintaining your privacy through our advanced cryptographic systems.',
     },
   ];
 
@@ -292,7 +292,7 @@ export const OnboardingPage: React.FC = () => {
                 </h3>
               </div>
               <p className="text-slate-600 max-w-2xl mx-auto">
-                MIDOPS is powered by Cardano&apos;s Midnight Network, providing 
+                MIDOPS is powered by Cardanos Midnight Network, providing 
                 enterprise-grade privacy and security for decentralized governance. 
                 Your votes are protected by cutting-edge zero-knowledge cryptography.
               </p>

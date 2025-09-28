@@ -84,7 +84,7 @@ export const VoterVerification: React.FC<VoterVerificationProps> = ({
 
   const documentTypes = [
     { value: 'passport', label: 'Passport', icon: FileText },
-    { value: 'drivers_license', label: 'Driver&apos;s License', icon: FileText },
+    { value: 'drivers_license', label: 'Drivers License', icon: FileText },
     { value: 'national_id', label: 'National ID', icon: FileText },
     { value: 'other', label: 'Other Government ID', icon: FileText },
   ];
@@ -295,7 +295,7 @@ export const VoterVerification: React.FC<VoterVerificationProps> = ({
               </div>
               <h3 className="text-xl font-semibold text-slate-900 mb-2">Generating Zero-Knowledge Proof</h3>
               <p className="text-slate-600">
-                We&apos;re creating a privacy-preserving proof of your legitimacy using Midnight Network&apos;s 
+                We are creating a privacy-preserving proof of your legitimacy using Midnight Networks 
                 ZK proof system. Your personal data remains completely private.
               </p>
             </div>

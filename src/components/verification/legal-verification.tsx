@@ -76,7 +76,7 @@ export const LegalVerification: React.FC<LegalVerificationProps> = ({
 
   const documentTypes = [
     { value: 'passport', label: 'Passport', icon: FileText },
-    { value: 'drivers_license', label: 'Driver&apos;s License', icon: FileText },
+    { value: 'drivers_license', label: 'Drivers License', icon: FileText },
     { value: 'national_id', label: 'National ID', icon: FileText },
     { value: 'other', label: 'Other Government ID', icon: FileText },
   ];
@@ -232,7 +232,7 @@ export const LegalVerification: React.FC<LegalVerificationProps> = ({
               </div>
               <h3 className="text-xl font-semibold text-slate-900 mb-2">Generating Zero-Knowledge Proof</h3>
               <p className="text-slate-600">
-                We&apos;re creating a privacy-preserving proof of your legitimacy without storing your personal data.
+                We are creating a privacy-preserving proof of your legitimacy without storing your personal data.
               </p>
             </div>
 
