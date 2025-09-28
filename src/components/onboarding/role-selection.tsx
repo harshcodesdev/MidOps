@@ -32,6 +32,7 @@ export const RoleSelection: React.FC<RoleSelectionProps> = ({ onSelectRole, onBa
       icon: Vote,
       features: [
         'Cast votes on governance proposals',
+        'Identity verification with ZK proofs',
         'View voting history and analytics',
         'Track proposal outcomes',
         'Participate in community discussions',
@@ -104,6 +105,7 @@ export const RoleSelection: React.FC<RoleSelectionProps> = ({ onSelectRole, onBa
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
               Choose your role to access the appropriate dashboard and features. 
+              Voters will need to complete identity verification with zero-knowledge proofs.
               You can always switch roles later.
             </p>
           </motion.div>

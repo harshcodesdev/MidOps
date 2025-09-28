@@ -15,12 +15,14 @@ import {
   XCircle,
   Eye,
   Calendar,
-  Users
+  Users,
+  Shield
 } from 'lucide-react';
 import { ProposalCard } from '@/components/governance/proposal-card';
 import { VotingDialog } from '@/components/governance/voting-dialog';
 import { useProposalStore, type Proposal } from '@/lib/data/proposal-store';
 import { useWallet } from '@/lib/wallet/wallet-context';
+import { getVoterVerificationStatus, clearVoterVerification } from '@/lib/utils/verification';
 import { toast } from 'sonner';
 
 interface VoterDashboardProps {
@@ -42,6 +44,7 @@ export const VoterDashboard: React.FC<VoterDashboardProps> = ({ onBack }) => {
   } = useProposalStore();
   const activeProposals = getActiveProposals();
   const userVotes = walletInfo ? getUserVotes(walletInfo.coinPublicKey) : [];
+  const verificationData = getVoterVerificationStatus(walletInfo?.coinPublicKey);
 
   const handleVote = async (proposalId: string, vote: 'for' | 'against') => {
     if (!walletInfo) {
@@ -325,6 +328,71 @@ export const VoterDashboard: React.FC<VoterDashboardProps> = ({ onBack }) => {
 
           {/* Sidebar */}
           <div className="space-y-6">
+            {/* Verification Status */}
+            <Card className="border-green-200">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                  <Shield className="h-5 w-5 text-green-600" />
+                  Verification Status
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {verificationData ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-5 w-5 text-green-600" />
+                      <span className="text-sm font-medium text-green-800">Verified Voter</span>
+                    </div>
+                    <div className="text-xs text-slate-600 space-y-1">
+                      <div className="flex justify-between">
+                        <span>Document:</span>
+                        <span className="capitalize">{verificationData.documentType.replace('_', ' ')}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Country:</span>
+                        <span>{verificationData.country}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Verified:</span>
+                        <span>{new Date(verificationData.verifiedAt).toLocaleDateString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>ZK Proof:</span>
+                        <span className="font-mono text-xs">{verificationData.zkProofHash.slice(0, 8)}...</span>
+                      </div>
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        clearVoterVerification();
+                        toast.success('Verification cleared. Please re-verify to continue voting.');
+                        onBack();
+                      }}
+                      className="w-full text-xs"
+                    >
+                      Re-verify Identity
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="text-center space-y-3">
+                    <XCircle className="h-8 w-8 text-red-500 mx-auto" />
+                    <p className="text-sm text-red-600">Not Verified</p>
+                    <p className="text-xs text-slate-500">
+                      You need to complete identity verification to vote.
+                    </p>
+                    <Button
+                      size="sm"
+                      onClick={onBack}
+                      className="w-full bg-red-600 hover:bg-red-700 text-white"
+                    >
+                      Complete Verification
+                    </Button>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
             {/* Wallet Info */}
             <Card className="border-green-200">
               <CardHeader>
