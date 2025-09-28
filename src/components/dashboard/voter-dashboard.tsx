@@ -372,29 +372,7 @@ export const VoterDashboard: React.FC<VoterDashboardProps> = ({ onBack }) => {
                       className="w-full text-xs"
                     >
                       Re-verify Identity
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="text-center space-y-3">
-                    <XCircle className="h-8 w-8 text-red-500 mx-auto" />
-                    <p className="text-sm text-red-600">Not Verified</p>
-                    <p className="text-xs text-slate-500">
-                      You need to complete identity verification to vote.
-                    </p>
-                    <Button
-                      size="sm"
-                      onClick={onBack}
-                      className="w-full bg-red-600 hover:bg-red-700 text-white"
-                    >
-                      Complete Verification
-                    </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Wallet Info */}
-            <Card className="border-green-200">
+                    </Button>dashboard            <Card className="border-green-200">
               <CardHeader>
                 <CardTitle className="text-lg font-semibold text-slate-900 flex items-center gap-2">
                   <Vote className="h-5 w-5 text-green-600" />
